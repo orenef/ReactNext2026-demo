@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --color-heist-charcoal: #050505;
+  --color-heist-dark: #0f1015;
+  --color-heist-panel: #14161d;
+  --color-heist-border: #2b2f3a;
+  --color-heist-red: #cc0000;
+  --color-heist-red-light: #ff3333;
+  --color-heist-red-glow: rgba(204, 0, 0, 0.4);
+  --color-heist-gold: #d4af37;
+  --color-heist-gold-light: #ffd700;
+  --color-heist-gold-glow: rgba(212, 175, 55, 0.4);
+  --color-heist-green: #00ff66;
+  --color-heist-green-glow: rgba(0, 255, 102, 0.3);
+}
+
+/* Base resets & custom scrollbars */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-heist-charcoal);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-heist-charcoal);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-heist-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-heist-red);
+}
+
+/* Blueprint grid background */
+.blueprint-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(43, 47, 58, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 47, 58, 0.15) 1px, transparent 1px);
+}
+
+/* Scanline effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 20;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* LED status animations */
+@keyframes pulse-red {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--color-heist-red);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 2px var(--color-heist-red);
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--color-heist-gold);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 2px var(--color-heist-gold);
+  }
+}
+
+@keyframes pulse-green {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--color-heist-green);
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 2px var(--color-heist-green);
+  }
+}
+
+.led-red {
+  animation: pulse-red 1.5s infinite;
+}
+
+.led-gold {
+  animation: pulse-gold 1.5s infinite;
+}
+
+.led-green {
+  animation: pulse-green 1.5s infinite;
+}
+
+/* Monospace font utility classes */
+.font-tactical {
+  font-family: var(--font-mono);
+}
+
+/* Conveyor belt money animation */
+@keyframes slide-bill {
+  0% {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(180px);
+    opacity: 0;
+  }
+}
+
+.bill-feed {
+  position: relative;
+  overflow: hidden;
+}
+
+.bill-item {
+  animation: slide-bill 2s linear infinite;
+}
+
+.bill-item-fast {
+  animation: slide-bill 1.2s linear infinite;
+}
+
+.bill-item-slow {
+  animation: slide-bill 3s linear infinite;
+}
+
+/* Grid lines for video feed monitor */
+.bg-grid-lines {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+}
+
+/* Vertical scanning line animation */
+@keyframes scanner-move {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.animate-scanner {
+  animation: scanner-move 4s linear infinite;
+  position: absolute;
+}
+
